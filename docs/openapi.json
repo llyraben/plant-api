@@ -1,0 +1,352 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Календарь ухода за растениями",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000"
+    }
+  ],
+  "paths": {
+    "/tasks": {
+      "get": {
+        "summary": "Список задач",
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "plant": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "Полив",
+                          "Подкормка",
+                          "Пересадка",
+                          "Опрыскивание"
+                        ]
+                      },
+                      "day": {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      "done": {
+                        "type": "boolean"
+                      },
+                      "note": {
+                        "type": "string",
+                        "maxLength": 500
+                      },
+                      "id": {
+                        "type": "integer"
+                      }
+                    },
+                    "minProperties": 1,
+                    "required": [
+                      "plant",
+                      "kind",
+                      "day",
+                      "done",
+                      "note",
+                      "id"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Создать задачу",
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "plant": {
+                      "type": "string",
+                      "maxLength": 80,
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "Полив",
+                        "Подкормка",
+                        "Пересадка",
+                        "Опрыскивание"
+                      ]
+                    },
+                    "day": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "done": {
+                      "type": "boolean"
+                    },
+                    "note": {
+                      "type": "string",
+                      "maxLength": 500
+                    },
+                    "id": {
+                      "type": "integer"
+                    }
+                  },
+                  "minProperties": 1,
+                  "required": [
+                    "plant",
+                    "kind",
+                    "day",
+                    "done",
+                    "note",
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "plant": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "Полив",
+                      "Подкормка",
+                      "Пересадка",
+                      "Опрыскивание"
+                    ]
+                  },
+                  "day": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "done": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "minProperties": 1,
+                "required": [
+                  "plant",
+                  "kind",
+                  "day"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tasks/{id}": {
+      "parameters": [
+        {
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "patch": {
+        "summary": "Изменить задачу",
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "plant": {
+                      "type": "string",
+                      "maxLength": 80,
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "Полив",
+                        "Подкормка",
+                        "Пересадка",
+                        "Опрыскивание"
+                      ]
+                    },
+                    "day": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "done": {
+                      "type": "boolean"
+                    },
+                    "note": {
+                      "type": "string",
+                      "maxLength": 500
+                    },
+                    "id": {
+                      "type": "integer"
+                    }
+                  },
+                  "minProperties": 1,
+                  "required": [
+                    "plant",
+                    "kind",
+                    "day",
+                    "done",
+                    "note",
+                    "id"
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "plant": {
+                    "type": "string",
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "Полив",
+                      "Подкормка",
+                      "Пересадка",
+                      "Опрыскивание"
+                    ]
+                  },
+                  "day": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "done": {
+                    "type": "boolean"
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "minProperties": 1
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удалить задачу",
+        "responses": {
+          "204": {
+            "description": "Успешно"
+          },
+          "default": {
+            "description": "Ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

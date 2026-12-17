@@ -1,45 +1,36 @@
-# Росток · Календарь ухода за растениями
+## Запуск сервера в виртуальной машине Ubuntu
 
-Сервер курсовой работы. Python 3.12, Flask, SQLite. Клиент находится в отдельном проекте plant-ui.
+### 1. Скачивание Docker-образа
 
-## Docker
-
-Из корня проекта выполните команды
-
-```sh
-docker build -t plant-api .
-docker run --rm -p 127.0.0.1:5000:5000 -v rostok-data:/data plant-api
+```bash
+sudo docker pull ghcr.io/llyraben/plant-api:latest
 ```
 
-Swagger UI откроется по адресу http://localhost:5000/ (для загрузки Swagger UI нужен интернет). Спецификация доступна по http://localhost:5000/docs/openapi.json. Именованный том сохраняет задачи после удаления контейнера.
+### 2. Запуск контейнера
 
-## Без Docker
-
-Создайте и активируйте виртуальное окружение Python 3.12. Затем выполните
-
-```sh
-python -m pip install -r requirements.txt
-python -m unittest -v
-python -m flask --app app run
+```bash
+sudo docker run -d --name plant-server -p 5000:5000 -v rostok-data:/data ghcr.io/llyraben/plant-api:latest
 ```
 
-По умолчанию используется файл calendar.db. Переменная DATABASE задаёт другой путь.
+### 3. Определение IP-адреса виртуальной машины
 
-## API
-
-GET /tasks возвращает задачи по дате. POST /tasks создаёт запись. Пример тела запроса
-
-```json
-{"plant":"Фикус","kind":"Полив","day":"2027-03-15","note":"Проверить влажность грунта"}
+```bash
+hostname -I
 ```
 
-PATCH /tasks/1 с телом `{"done":true}` отмечает выполнение. DELETE /tasks/1 удаляет запись. Подставьте фактический id.
+### 4. Подключение к серверу из Windows
 
-Учебный календарь общий, без авторизации. CORS разрешает обращения с любого сайта для демонстрации через Pages. Запускайте только локально с учебными данными и останавливайте после демонстрации.
+Откройте браузер на основном компьютере и перейдите по адресу:
 
-## Публикация
+http://IP-АДРЕС-ВМ:5000
 
-1. Создайте публичный репозиторий plant-api с основной веткой main. В корне должны быть Dockerfile, app.py и каталог .github/workflows. При загрузке через Git проверьте наличие скрытых файлов.
-2. В Settings → Pages → Source выберите GitHub Actions. Отправьте файлы в main. Если первая публикация уже завершилась ошибкой, повторите запуск в Actions.
-3. После публикации образа откройте профиль → Packages → plant-api → Package settings → Change visibility → Public. Проверьте анонимное скачивание командой `docker pull ghcr.io/your-login/plant-api:latest` на машине без входа в GHCR. Замените your-login своим логином строчными буквами.
-4. В About → Website вставьте URL документации из результата задания pages. Укажите этот же логин в README клиента. Заполните раздел 5 отчёта после проверки.
+Например:
+
+http://192.168.1.105:5000
+
+Для подключения виртуальная машина должна быть доступна
+по сети с основного компьютера.
+
+## Документация API
+
+https://llyraben.github.io/plant-api/
